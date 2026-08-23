@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paige's 8th Birthday – RSVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#f28bb4; --purple:#b48cc8; --blue:#6cbbe6; --lilac:#a9a0d3; --ink:#5f5878; --soft:#fff7fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font-family:Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  /* bunting border */
+  .frame{position:relative;min-height:100vh;padding:54px 18px 60px;overflow:hidden}
+  .bunt{position:absolute;left:0;right:0;height:44px;display:flex;justify-content:space-between;padding:0 6px;pointer-events:none}
+  .bunt.top{top:0}.bunt.bottom{bottom:0;transform:scaleY(-1)}
+  .bunt i{flex:1;height:100%;clip-path:polygon(0 0,100% 0,50% 100%);margin:0 3px}
+  .bunt i:nth-child(4n+1){background:var(--pink)}.bunt i:nth-child(4n+2){background:var(--blue)}
+  .bunt i:nth-child(4n+3){background:var(--purple)}.bunt i:nth-child(4n+4){background:var(--lilac)}
+  .card{max-width:440px;margin:0 auto;text-align:center;position:relative}
+  .draw{position:absolute;pointer-events:none}
+  .d-swing{width:96px;left:-6px;top:-40px}
+  .d-puppy{width:62px;right:-2px;top:70px}
+  .d-balloons{width:92px;left:-4px;bottom:-8px}
+  .scribble{font-family:Caveat,cursive;font-weight:600;font-size:26px;position:absolute;pointer-events:none}
+  .s-yay{color:var(--blue);transform:rotate(-18deg)}
+  .s-awe{color:var(--pink);transform:rotate(-70deg)}
+  h1{font-weight:800;font-size:30px;line-height:1.2;margin:8px 0 4px;
+     background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .eyebrow{font-size:15px;color:var(--purple);margin:0}
+  .details{margin:26px auto 10px;font-size:20px;line-height:1.5;font-weight:600}
+  .details b{font-weight:800;color:var(--pink)}
+  .details small{display:block;font-size:15px;color:var(--purple);font-weight:600;margin-top:6px}
+  .hearts{color:#f9c1d3;letter-spacing:6px;font-size:14px;margin:14px 0}
+  form{background:var(--soft);border:2px dashed #f4b6cd;border-radius:22px;padding:22px 18px;margin:18px 0 30px;position:relative}
+  label{display:block;text-align:left;font-weight:800;font-size:14px;color:var(--purple);margin-bottom:6px}
+  input[type=text]{width:100%;font:inherit;font-size:18px;padding:14px;border:2px solid #e9d9f0;border-radius:14px;background:#fff;color:var(--ink);outline:none}
+  input[type=text]:focus{border-color:var(--blue)}
+  .choices{display:grid;gap:12px;margin-top:18px}
+  .choice{border:3px solid transparent;border-radius:16px;padding:15px 12px;font:inherit;font-weight:800;font-size:18px;color:#fff;cursor:pointer;transition:transform .1s}
+  .choice:active{transform:scale(.97)}
+  .choice:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .yes{background:linear-gradient(135deg,var(--pink),var(--purple))}
+  .no{background:#fff;color:var(--purple);border-color:#d9cbe6}
+  .hint{font-size:13px;color:#a08db5;margin:12px 0 0}
+  .hp{position:absolute;left:-9999px}
+  .done{display:none;padding:26px 14px}
+  .done.show{display:block}
+  .done h2{font-family:Caveat,cursive;font-size:42px;margin:0 0 6px;color:var(--pink)}
+  .done p{font-size:18px;margin:6px 0}
+  .err{display:none;color:#d0436e;font-weight:700;margin-top:10px}
+  .bottom-draw{display:flex;justify-content:space-between;align-items:flex-end;margin-top:6px;padding:0 4px}
+  .bottom-draw img{width:42%}
+  .banner{width:70%;max-width:300px;margin:18px auto 0;display:block}
+  @media (prefers-reduced-motion:no-preference){
+    .card{animation:pop .5s cubic-bezier(.2,.9,.3,1.2)}
+    @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="bunt top">{{BUNT}}</div>
+
+  <main class="card">
+    <img class="draw d-swing" src="{{swing}}" alt="">
+    <img class="draw d-puppy" src="{{puppy}}" alt="">
+    <span class="scribble s-yay" style="right:4px;top:-10px">Yay!</span>
+    
+
+    <p class="eyebrow">You are invited to</p>
+    <h1>Paige's 8th<br>Birthday Party</h1>
+
+    <div class="hearts">♥ ♥ ♥</div>
+
+    <div class="details">
+      <b>Sunday 4th of October</b><br>
+      2:00 – 4:00pm<br>
+      Bounce Bayside, Frankston
+      <small>We are so excited to have you!</small>
+    </div>
+
+    <form id="rsvp" novalidate>
+      <label for="name">Who's coming? (child's name)</label>
+      <input id="name" name="name" type="text" placeholder="e.g. Mia S" autocomplete="off" required>
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
+      <div class="choices">
+        <button type="button" class="choice yes" data-answer="Yes, I'll be there! 🎉">Yes, I'll be there! 🎉</button>
+        <button type="button" class="choice no"  data-answer="No, can't make it">No, can't make it</button>
+      </div>
+      <p class="err" id="err"></p>
+      <span class="scribble s-awe" style="right:-4px;top:-34px;transform:rotate(-12deg)">Awesome!</span>
+      <p class="hint">Questions? Text Rosie on 0406 072 580</p>
+    </form>
+
+    <div class="done" id="done">
+      <h2 id="doneTitle">Yay!</h2>
+      <p id="doneMsg"></p>
+    </div>
+
+    <img class="draw d-balloons" src="{{balloons}}" alt="" style="position:static;width:90px">
+    <div class="bottom-draw">
+      <img src="{{tramp_blue}}" alt="">
+      <img src="{{tramp_pink}}" alt="">
+    </div>
+    <img class="banner" src="{{banner}}" alt="Happy Birthday">
+  </main>
+
+  <div class="bunt bottom">{{BUNT}}</div>
+</div>
+
+<script>
+  // Emails go via FormSubmit (free, no account). First submission sends Alex an activation email — click it once.
+  const TO = "alex@black-mail.com.au";
+  const CC = "rosie@black-mail.com.au";
+  const form = document.getElementById('rsvp');
+  const err  = document.getElementById('err');
+  let busy = false;
+
+  document.querySelectorAll('.choice').forEach(btn => btn.addEventListener('click', async () => {
+    const name = document.getElementById('name').value.trim();
+    err.style.display = 'none';
+    if (!name) { err.textContent = "Pop a name in first so we know who's coming."; err.style.display='block'; return; }
+    if (busy) return; busy = true;
+    const answer = btn.dataset.answer;
+    btn.textContent = 'Sending…';
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/" + TO, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          _subject: `RSVP – Paige's party: ${name} – ${answer}`,
+          _cc: CC, _template: "table", _captcha: "false",
+          Name: name, Answer: answer, Sent: new Date().toLocaleString('en-AU')
+        })
+      });
+      if (!res.ok) throw new Error();
+      form.style.display = 'none';
+      const yes = answer.startsWith('Yes');
+      document.getElementById('doneTitle').textContent = yes ? 'Yay! See you there!' : 'Thanks for letting us know';
+      document.getElementById('doneMsg').textContent = yes
+        ? `${name} is on the list. Bounce Bayside, Sun 4 Oct, 2–4pm. Bring socks!`
+        : `We'll miss you, ${name}. Thanks for replying!`;
+      document.getElementById('done').classList.add('show');
+    } catch (e) {
+      busy = false; btn.textContent = answer;
+      err.textContent = "That didn't send. Try again, or text Rosie on 0406 072 580."; err.style.display='block';
+    }
+  }));
+</script>
+</body>
+</html>
