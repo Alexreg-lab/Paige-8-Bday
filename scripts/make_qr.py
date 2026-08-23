@@ -7,7 +7,7 @@ from qrcode.image.styledpil import StyledPilImage
 from qrcode.image.styles.moduledrawers import RoundedModuleDrawer
 from qrcode.image.styles.colormasks import SolidFillColorMask
 from PIL import Image, ImageDraw, ImageFont, ImageOps
-URL = "https://paige.black-mail.com.au"   # change if hosting elsewhere
+URL = "https://alexreg-lab.github.io/Paige-8-Bday/"   # change if hosting elsewhere
 qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_H, box_size=24, border=2)
 qr.add_data(URL); qr.make()
 img = qr.make_image(image_factory=StyledPilImage, module_drawer=RoundedModuleDrawer(),
