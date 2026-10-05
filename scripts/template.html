@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paige's 8th Birthday – RSVP</title>
+<title>{{title}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -71,14 +71,14 @@
     
 
     <p class="eyebrow">You are invited to</p>
-    <h1>Paige's 8th<br>Birthday Party</h1>
+    <h1>{{heading}}</h1>
 
     <div class="hearts">♥ ♥ ♥</div>
 
     <div class="details">
-      <b>Sunday 4th of October</b><br>
-      2:00 – 4:00pm<br>
-      Bounce Bayside, Frankston
+      <b>{{date}}</b><br>
+      {{time}}<br>
+      {{venue}}
       <small>We are so excited to have you!</small>
     </div>
 
@@ -92,7 +92,7 @@
       </div>
       <p class="err" id="err"></p>
       <span class="scribble s-awe" style="right:-4px;top:-34px;transform:rotate(-12deg)">Awesome!</span>
-      <p class="hint">Questions? Text Rosie on 0406 072 580</p>
+      <p class="hint">Questions? Text {{rsvp_name}} on {{rsvp_phone}}</p>
     </form>
 
     <div class="done" id="done">
@@ -113,8 +113,8 @@
 
 <script>
   // Emails go via FormSubmit (free, no account). First submission sends Alex an activation email — click it once.
-  const TO = "alex@black-mail.com.au";
-  const CC = "rosie@black-mail.com.au";
+  const TO = "{{email_to}}";
+  const CC = "{{email_cc}}";
   const form = document.getElementById('rsvp');
   const err  = document.getElementById('err');
   let busy = false;
@@ -131,7 +131,7 @@
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
-          _subject: `RSVP – Paige's party: ${name} – ${answer}`,
+          _subject: `RSVP – {{subject_who}}: ${name} – ${answer}`,
           _cc: CC, _template: "table", _captcha: "false",
           Name: name, Answer: answer, Sent: new Date().toLocaleString('en-AU')
         })
@@ -141,12 +141,12 @@
       const yes = answer.startsWith('Yes');
       document.getElementById('doneTitle').textContent = yes ? 'Yay! See you there!' : 'Thanks for letting us know';
       document.getElementById('doneMsg').textContent = yes
-        ? `${name} is on the list. Bounce Bayside, Sun 4 Oct, 2–4pm. Bring socks!`
+        ? `${name} is on the list. {{success_detail}}`
         : `We'll miss you, ${name}. Thanks for replying!`;
       document.getElementById('done').classList.add('show');
     } catch (e) {
       busy = false; btn.textContent = answer;
-      err.textContent = "That didn't send. Try again, or text Rosie on 0406 072 580."; err.style.display='block';
+      err.textContent = "That didn't send. Try again, or text {{rsvp_name}} on {{rsvp_phone}}."; err.style.display='block';
     }
   }));
 </script>
