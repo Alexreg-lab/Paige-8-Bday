@@ -13,14 +13,14 @@ tag [`paige-8th-2026`](../../releases/tag/paige-8th-2026) — the site is no lon
 
    ```python
    PARTY = {
-       'title':      "Paige's 8th Birthday – RSVP",
-       'heading':    "Paige's 8th<br>Birthday Party",
+       'title':      "<Name>'s <N>th Birthday – RSVP",
+       'heading':    "<Name>'s <N>th<br>Birthday Party",
        'date':       "Sunday 4th of October",
        'time':       "2:00 – 4:00pm",
-       'venue':      "Bounce Bayside, Frankston",
-       'rsvp_name':  "Rosie",
-       'rsvp_phone': "0406 072 580",
-       'email_to':   "alex@black-mail.com.au",
+       'venue':      "<Venue, Suburb>",
+       'rsvp_name':  "<who guests text>",
+       'rsvp_phone': "<their number>",
+       'email_to':   "<where RSVPs land>",
        ...
    }
    ```
